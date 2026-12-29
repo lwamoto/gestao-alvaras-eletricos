@@ -66,7 +66,6 @@ Os comandos abaixo funcionam no PowerShell e em terminais Linux/macOS. Comece na
 ```bash
 cd server
 npm install
-cp .env.example .env
 ```
 
 Gere um valor para `JWT_SECRET`:
@@ -75,7 +74,14 @@ Gere um valor para `JWT_SECRET`:
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-Abra `server/.env`, preencha `MONGODB_URI` e `JWT_SECRET` (veja [Configuração](#configuração)) e inicie o servidor:
+Crie o arquivo `server/.env` com as duas variáveis obrigatórias (veja [Configuração](#configuração)):
+
+```text
+MONGODB_URI=mongodb://127.0.0.1:27017/alvaras
+JWT_SECRET=valor-gerado-acima
+```
+
+Inicie o servidor:
 
 ```bash
 npm run dev
@@ -133,7 +139,7 @@ Para testar o acesso de empreiteira, crie o usuário pela tela **Usuários**. A 
 
 ## Configuração
 
-As variáveis ficam em `server/.env`, criado a partir de [`server/.env.example`](server/.env.example). O front-end não usa variáveis de ambiente.
+As variáveis ficam em `server/.env`. Nunca inclua esse arquivo em commits. O front-end não usa variáveis de ambiente.
 
 | Variável | Obrigatória | Padrão | Descrição |
 |---|---|---|---|
